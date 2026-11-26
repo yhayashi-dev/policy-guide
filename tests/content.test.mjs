@@ -31,7 +31,7 @@ for (const [name, mutate] of [
   });
 test('current deliberating topics retain exact original bill identities', () => {
   const active = a.filter(x => activeSlugs.includes(x.slug));
-  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 10);
+  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 13);
   assert.deepEqual(active.map(x => x.slug).sort(), [...activeSlugs].sort());
   for (const topic of active) {
     assert.equal(topic.status, '衆議院審議');
@@ -46,7 +46,7 @@ test('current deliberating topics retain exact original bill identities', () => 
 test('pending includes exact future and partial implementations', () =>
   assert.deepEqual(
     a.filter((x) => matches(x, '', 'すべて', '施行待ち')).map(x => x.slug).sort(),
-    ['hepatitis-b-claim-extension','pollution-survivor-compensation','local-public-survivor-compensation','elderly-medical-financial-income','child-safety-dbs','disaster-agency','guardianship-wills','high-cost-medical','income-tax-2026','junior-high-classes','pension-reform','personal-data-reform','public-data-use','social-insurance','solar-panel-recycling','workers-compensation'].sort(),
+    ['pollution-survivor-compensation','local-public-survivor-compensation','elderly-medical-financial-income','child-safety-dbs','disaster-agency','guardianship-wills','high-cost-medical','income-tax-2026','junior-high-classes','pension-reform','personal-data-reform','public-data-use','social-insurance','solar-panel-recycling','workers-compensation'].sort(),
   ));
 test('Japanese keyword and category combine', () =>
   assert.deepEqual(
@@ -124,11 +124,11 @@ test('222 session priority bills retain identities and confirmed enactment stage
     assert.ok(topic, slug);
     const enacted = [5, 9, 14].includes(number);
     assert.equal(topic.lawId, enacted ? `令和8年法律第${({5:86,9:88,14:87})[number]}号（第222回国会 閣法第${number}号）` : `第222回国会 閣法第${number}号（未成立）`);
-    assert.equal(topic.status, enacted ? '公布' : '参議院審議');
+    assert.equal(topic.status, enacted ? (number === 9 ? '施行済み' : '施行待ち') : '参議院審議');
     assert.equal(topic.enacted, enacted);
-    assert.equal(topic.pending, enacted);
+    assert.equal(topic.pending, enacted && number !== 9);
     assert.equal(matches(topic, '', 'すべて', '成立済み'), enacted);
-    assert.equal(matches(topic, '', 'すべて', '施行待ち'), enacted);
+    assert.equal(matches(topic, '', 'すべて', '施行待ち'), enacted && number !== 9);
     assert.ok(topic.current.text.includes('成立'));
     assert.ok(topic.next.some(x => x.text.includes('施行')));
     assert.ok(topic.events.filter(x => x.date > topic.checkedAt).every(x => x.planned));
@@ -173,7 +173,7 @@ test('new Senate worker relief proposal does not revive the rejected same-title 
 });
 
 test('rejected pollution amendment is not described as adopted law or commenced benefit', () => {
-  for (const slug of ['hepatitis-b-claim-extension','pollution-survivor-compensation','local-public-survivor-compensation']) {
+  for (const slug of ['pollution-survivor-compensation','local-public-survivor-compensation']) {
     const topic = a.find(x => x.slug === slug);
     for (const event of topic.events.filter(e => e.date > topic.checkedAt)) {
       assert.equal(event.planned, true);
@@ -181,8 +181,8 @@ test('rejected pollution amendment is not described as adopted law or commenced 
     }
   }
   const x = a.find(x => x.slug === 'pollution-survivor-compensation');
-  assert.equal(x.status, '公布'); assert.equal(x.pending, true);
-  assert.match(x.current.text, /令和8年法律第87号/); assert.match(x.current.text, /施行の正式情報は今回確認できていません/);
+  assert.equal(x.status, '施行待ち'); assert.equal(x.pending, true);
+  assert.match(x.current.text, /令和8年法律第87号/); assert.match(x.current.text, /2027年4月1日施行/);
   const block = x.misunderstandings.find(b => b.refs.includes('k222-14-rejected-amendment'));
   assert.match(block.text, /否決/); assert.match(block.text, /成立した改正内容として案内しません/);
 });
@@ -220,4 +220,17 @@ test('DBS system pause does not postpone legal commencement or invent an alterna
  assert.ok(x.current.text.includes('システム以外の手続')&&x.current.text.includes('代替手続が既に確定したという意味ではありません'));
  assert.ok(x.current.text.includes('法律の施行延期や義務全体の停止を発表したものとは扱いません'));
  assert.equal(x.events.find(e=>e.date==='2026-12-25').planned,true);
+});
+
+test('new benefit proposal keeps stages, income basis and annual installments distinct',()=>{
+ const x=a.find(x=>x.slug==='living-burden-relief-benefits');assert.equal(x.enacted,false);assert.equal(x.pending,false);
+ const txt=JSON.stringify(x);for(const word of ['2026年度','2027年度','2029年度','436万円','202万円','年収そのものではありません','年額','2回','世帯5万円','2万円','別の法案'])assert.ok(txt.includes(word),word);
+});
+test('new nationality proposal preserves exceptions and does not restrict voting rights',()=>{
+ const x=a.find(x=>x.slug==='national-candidacy-nationality-history');assert.equal(x.enacted,false);const txt=JSON.stringify(x);
+ for(const word of ['選択宣言','期間内','投票する権利','6か月','検討条項'])assert.ok(txt.includes(word),word);
+});
+test('new land measures proposal is distinct and does not enact a nationwide ban',()=>{
+ const x=a.find(x=>x.slug==='foreign-land-rights-measures');assert.equal(x.enacted,false);assert.ok(x.misunderstandings.some(b=>b.text.includes('閣法18号')));
+ assert.ok(x.changes.some(b=>b.text.includes('外交的取組')));assert.ok(x.summary.includes('全国一律'));
 });
