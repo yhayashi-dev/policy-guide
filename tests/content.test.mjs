@@ -31,7 +31,7 @@ for (const [name, mutate] of [
   });
 test('current deliberating topics retain exact original bill identities', () => {
   const active = a.filter(x => activeSlugs.includes(x.slug));
-  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 13);
+  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 14);
   assert.deepEqual(active.map(x => x.slug).sort(), [...activeSlugs].sort());
   for (const topic of active) {
     assert.equal(topic.status, '衆議院審議');
@@ -234,3 +234,10 @@ test('new land measures proposal is distinct and does not enact a nationwide ban
  const x=a.find(x=>x.slug==='foreign-land-rights-measures');assert.equal(x.enacted,false);assert.ok(x.misunderstandings.some(b=>b.text.includes('閣法18号')));
  assert.ok(x.changes.some(b=>b.text.includes('外交的取組')));assert.ok(x.summary.includes('全国一律'));
 });
+
+ test('designated branch proposal keeps donor scope, exception and commencement separate',()=>{
+ const x=a.find(x=>x.slug==='political-donation-designated-branches');assert.equal(x.enacted,false);assert.equal(x.pending,false);assert.equal(x.lawId,'第222回国会 参法第9号（未成立）');
+ const txt=JSON.stringify(x);for(const word of ['その区域につき1つ','1,000円以下','会社等から政党','2028年1月1日','2027年10月1日','検討','40％','現行条文との照合'])assert.ok(txt.includes(word),word);
+ assert.ok(!txt.includes('2,000万円'));assert.ok(a.find(x=>x.slug==='political-donations').lawId.includes('221'));
+ const prev=a.find(x=>x.slug==='living-burden-relief-benefits');assert.equal(prev.enacted,false);assert.ok(prev.current.text.includes('予備審査の受理は衆院可決ではありません'));
+ });

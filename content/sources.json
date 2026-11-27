@@ -1758,5 +1758,29 @@
     "publisher": "参議院",
     "checkedAt": "2026-11-26",
     "note": "正式本文の抽出全文・必要頁画像を照合。未成立案で実施済みではなく、個別適用/申請案内ではない。"
+  },
+  {
+    "id": "sn222-8-house",
+    "title": "第222回参法8号：衆議院審議経過",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE38EA.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-11-27",
+    "note": "11/26予備審査議案受理。正式受理/付託/議決欄は空欄。予備審査受理を可決・成立としない。"
+  },
+  {
+    "id": "sn222-9-senate",
+    "title": "第222回参法9号：参議院審議経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222100222009.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-11-27",
+    "note": "11/25提出、付託・議決・公布空欄。"
+  },
+  {
+    "id": "sn222-9-text",
+    "title": "第222回参法9号：正式提出法律案",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/pdf/t1002220092220.pdf",
+    "publisher": "参議院",
+    "checkedAt": "2026-11-27",
+    "note": "7頁全文抽出と必要p1/3/4/5画像確認。指定支部・振込例外・検討/施行段階のみ説明し、現行法未照合の限度額適用は対象外。"
   }
 ]
