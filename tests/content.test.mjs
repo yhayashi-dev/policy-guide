@@ -31,7 +31,7 @@ for (const [name, mutate] of [
   });
 test('current deliberating topics retain exact original bill identities', () => {
   const active = a.filter(x => activeSlugs.includes(x.slug));
-  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 14);
+  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 15);
   assert.deepEqual(active.map(x => x.slug).sort(), [...activeSlugs].sort());
   for (const topic of active) {
     assert.equal(topic.status, '衆議院審議');
@@ -241,3 +241,9 @@ test('new land measures proposal is distinct and does not enact a nationwide ban
  assert.ok(!txt.includes('2,000万円'));assert.ok(a.find(x=>x.slug==='political-donations').lawId.includes('221'));
  const prev=a.find(x=>x.slug==='living-burden-relief-benefits');assert.equal(prev.enacted,false);assert.ok(prev.current.text.includes('予備審査の受理は衆院可決ではありません'));
  });
+
+test('snow removal debt proposal preserves expense scope, temporary area extension and proposal stage',()=>{
+ const x=a.find(x=>x.slug==='snow-removal-local-bond-exception');assert.equal(x.status,'衆議院審議');assert.equal(x.enacted,false);assert.equal(x.pending,false);
+ const txt=JSON.stringify(x);for(const word of ['総務省令','当分の間','豪雪地帯以外','公布日施行','給付','自動的','予備審査受理を衆院通過・成立とは扱いません'])assert.ok(txt.includes(word),word);
+ assert.equal(x.events.length,2);assert.ok(x.events.every(e=>!e.planned));const d=a.find(x=>x.slug==='political-donation-designated-branches');assert.equal(d.enacted,false);assert.ok(d.current.text.includes('予備審査受理は付託・議決・成立ではなく'));
+});

@@ -1782,5 +1782,37 @@
     "publisher": "参議院",
     "checkedAt": "2026-11-27",
     "note": "7頁全文抽出と必要p1/3/4/5画像確認。指定支部・振込例外・検討/施行段階のみ説明し、現行法未照合の限度額適用は対象外。"
+  },
+  {
+    "id": "sn222-9-house",
+    "title": "第222回参法9号：衆議院審議経過",
+    "url": "https://www.shugiin.go.jp/Internet/itdb_gian.nsf/html/gian/keika/1DE3906.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-01",
+    "note": "11/27予備審査議案受理。正式受理/付託/議決空欄。可決・成立と区別。"
+  },
+  {
+    "id": "sh222-6-house",
+    "title": "第222回衆法6号：衆議院審議経過",
+    "url": "https://www.shugiin.go.jp/Internet/itdb_gian.nsf/html/gian/keika/1DE386E.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-01",
+    "note": "11/26衆院受理、11/27参院予備審査受理。両院付託/議決/公布空欄。"
+  },
+  {
+    "id": "sh222-6-text",
+    "title": "第222回衆法6号：正式提出法律案",
+    "url": "https://www.shugiin.go.jp/Internet/itdb_gian.nsf/html/gian/honbun/houan/g22205006.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-01",
+    "note": "総務省令指定経費の地方債特例、豪雪地帯外は当分の間準用、公布日施行案。未成立。"
+  },
+  {
+    "id": "sh222-6-outline",
+    "title": "第222回衆法6号：法律案要綱",
+    "url": "https://www.shugiin.go.jp/Internet/itdb_gian.nsf/html/gian/honbun/youkou/g22205006.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-01",
+    "note": "案文との一致を確認。対象経費・地域準用・施行案を区別。"
   }
 ]
