@@ -1814,5 +1814,37 @@
     "publisher": "衆議院",
     "checkedAt": "2026-12-01",
     "note": "案文との一致を確認。対象経費・地域準用・施行案を区別。"
+  },
+  {
+    "id": "whistleblower-caa-overview",
+    "title": "公益通報者保護法と制度の概要・令和7年改正",
+    "url": "https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/overview/",
+    "publisher": "消費者庁",
+    "checkedAt": "2026-12-01",
+    "note": "成立2025/6/4・公布6/11法62・本体2026/12/1施行を確認。"
+  },
+  {
+    "id": "whistleblower-2025-law",
+    "title": "令和7年法律第62号：公益通報者保護法の一部改正",
+    "url": "https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/overview/assets/consumer_partnerships_cms205_250611_03.pdf",
+    "publisher": "消費者庁",
+    "checkedAt": "2026-12-01",
+    "note": "14頁全文抽出。必要第2/5条と附則、先行施行/経過措置を確認。"
+  },
+  {
+    "id": "whistleblower-2026-faq",
+    "title": "改正法準拠の公益通報者保護制度Q&A",
+    "url": "https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/faq/assets/consumer_partnerships_cms205_260529_01.pdf",
+    "publisher": "消費者庁",
+    "checkedAt": "2026-12-01",
+    "note": "107頁取得、必要物理p22〜25/30/103/107を確認。p25/107画像照合、全問監査ではない。"
+  },
+  {
+    "id": "whistleblower-article5",
+    "title": "公益通報者保護法第5条の逐条解説",
+    "url": "https://www.caa.go.jp/policies/policy/consumer_partnerships/whisleblower_protection_system/overview/annotations/assets/consumer_partnerships_cms205_261127_05.pdf",
+    "publisher": "消費者庁",
+    "checkedAt": "2026-12-01",
+    "note": "4頁取得、本文抽出不可のためp1画像の条文/概要だけ照合。残り3頁は未照合。"
   }
 ]

@@ -247,3 +247,9 @@ test('snow removal debt proposal preserves expense scope, temporary area extensi
  const txt=JSON.stringify(x);for(const word of ['総務省令','当分の間','豪雪地帯以外','公布日施行','給付','自動的','予備審査受理を衆院通過・成立とは扱いません'])assert.ok(txt.includes(word),word);
  assert.equal(x.events.length,2);assert.ok(x.events.every(e=>!e.planned));const d=a.find(x=>x.slug==='political-donation-designated-branches');assert.equal(d.enacted,false);assert.ok(d.current.text.includes('予備審査受理は付託・議決・成立ではなく'));
 });
+
+test('whistleblower extension preserves legal scope, destination conditions and freelance reporting timing',()=>{
+ const x=a.find(x=>x.slug==='whistleblower-freelance-protection');assert.equal(x.status,'施行済み');assert.equal(x.enacted,true);assert.equal(x.pending,false);
+ const txt=JSON.stringify(x);for(const word of ['特定受託業務従事者','特定受託事業者','1年以内','行政機関','追加条件','施行前','12月1日以降','一律適用しません','自動的に無効','すべての法令違反'])assert.ok(txt.includes(word),word);
+ assert.equal(x.events.find(e=>e.date==='2026-12-01').planned,false);assert.ok(x.current.text.includes('令和7年法律第62号'));
+});
