@@ -1540,8 +1540,8 @@
     "title": "こまもろうシステムに関するお知らせ",
     "url": "https://www.cfa.go.jp/policies/child-safety/efforts/koseibouhou/system",
     "publisher": "こども家庭庁",
-    "checkedAt": "2026-11-26",
-    "note": "11/18大臣発言PDFへの公式導線を確認。法律施行の延期とは解釈しない。 2026-11-26、11/20事務連絡新リンクを確認、法施行延期としない。"
+    "checkedAt": "2026-12-01",
+    "note": "11/18大臣発言PDFへの公式導線を確認。法律施行の延期とは解釈しない。 2026-11-26、11/20事務連絡新リンクを確認、法施行延期としない。 12/1、代替方策骨子の新掲載を確認。旧大臣指示/11月20日通知は当時履歴、詳細確定や法施行延期としない。"
   },
   {
     "id": "dbs-minister-20261118",
@@ -1846,5 +1846,53 @@
     "publisher": "消費者庁",
     "checkedAt": "2026-12-01",
     "note": "4頁取得、本文抽出不可のためp1画像の条文/概要だけ照合。残り3頁は未照合。"
+  },
+  {
+    "id": "sh222-3-senate",
+    "title": "第222回衆法3号：参議院議案経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222090222003.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-01",
+    "note": "11/30衆院政治改革特別委可決。衆本会議/参院正式受理等の空欄と区別。"
+  },
+  {
+    "id": "dbs-alternative-20261201",
+    "title": "システム非運用に伴う代替方策（骨子、12月1日）",
+    "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/4f4713c0-6de4-417c-a2aa-59a33ff8bdf6/b221165a/20261201_policies_child-safety_efforts_koseibouhou_system_03.pdf",
+    "publisher": "こども家庭庁",
+    "checkedAt": "2026-12-01",
+    "note": "6頁全文抽出/p1画像照合。2028年度初稼働目標・紙等念頭・対象別対応/詳細検討。法施行12/25と区別。"
+  },
+  {
+    "id": "dbs-notice-20261127",
+    "title": "府令公布・ガイドライン改訂の11月27日通知",
+    "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/80127231-8582-476e-a6e7-9347e725ed96/598d3758/20261127_policies_child-safety_efforts_koseibouhou_119.pdf",
+    "publisher": "こども家庭庁",
+    "checkedAt": "2026-12-01",
+    "note": "2頁全文/p2画像。府令97・限定提出省略/確認範囲不変・12/25施行。"
+  },
+  {
+    "id": "dbs-guideline-diff",
+    "title": "11月27日ガイドライン改訂：新旧対照表",
+    "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/80127231-8582-476e-a6e7-9347e725ed96/6a333a9d/20261127_policies_child-safety_efforts_koseibouhou_121.pdf",
+    "publisher": "こども家庭庁",
+    "checkedAt": "2026-12-01",
+    "note": "4頁本文照合。日本籍14歳以上の14歳未満期間のみ書類省略、国籍別条件。全巻監査ではない。"
+  },
+  {
+    "id": "dbs-regulation-20261127",
+    "title": "令和8年内閣府令第97号：改正施行規則",
+    "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/80127231-8582-476e-a6e7-9347e725ed96/78398e23/20261127_policies_child-safety_efforts_koseibouhou_120.pdf",
+    "publisher": "こども家庭庁",
+    "checkedAt": "2026-12-01",
+    "note": "2頁抽出文字化けのためp2附則を画像確認。本文内容は同日通知と対照表で照合、12/25施行。"
+  },
+  {
+    "id": "sh222-3-progress-20261201",
+    "title": "第222回衆法3号：12月1日確認の衆議院審議経過",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE378A.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-01",
+    "note": "11/30衆院政治改革特別委可決。本会議/成立欄空欄。旧共有出典は歴史的確認のまま保持。"
   }
 ]

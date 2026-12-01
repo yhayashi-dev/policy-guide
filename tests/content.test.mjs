@@ -253,3 +253,8 @@ test('whistleblower extension preserves legal scope, destination conditions and 
  const txt=JSON.stringify(x);for(const word of ['特定受託業務従事者','特定受託事業者','1年以内','行政機関','追加条件','施行前','12月1日以降','一律適用しません','自動的に無効','すべての法令違反'])assert.ok(txt.includes(word),word);
  assert.equal(x.events.find(e=>e.date==='2026-12-01').planned,false);assert.ok(x.current.text.includes('令和7年法律第62号'));
 });
+
+test('daily stages distinguish committee approval, DBS development target and future document exception',()=>{
+ const x=a.find(x=>x.slug==='house-electoral-system-revision-222');assert.equal(x.status,'衆議院審議');assert.equal(x.enacted,false);assert.ok(x.current.text.includes('委員会可決は衆院通過・成立ではなく'));assert.ok(x.events.some(e=>e.date==='2026-11-30'&&!e.planned));
+ const d=a.find(x=>x.slug==='child-safety-dbs');assert.equal(d.status,'施行待ち');assert.equal(d.pending,true);const txt=JSON.stringify(d);for(const word of ['2028年度初め','目指す','紙等','詳細','14歳未満だった期間のみに','範囲を変更するものではありません','日本国籍を有する14歳以上','ランダム確認','認定対象'])assert.ok(txt.includes(word),word);assert.equal(d.events.find(e=>e.date==='2026-12-25').planned,true);
+});
