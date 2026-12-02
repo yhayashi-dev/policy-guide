@@ -31,7 +31,7 @@ for (const [name, mutate] of [
   });
 test('current deliberating topics retain exact original bill identities', () => {
   const active = a.filter(x => activeSlugs.includes(x.slug));
-  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 15);
+  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 16);
   assert.deepEqual(active.map(x => x.slug).sort(), [...activeSlugs].sort());
   for (const topic of active) {
     assert.equal(topic.status, '衆議院審議');
@@ -203,7 +203,7 @@ test('withdrawn electoral proposal remains archived separately from the new prop
  const old=a.find(x=>x.slug==='electoral-reform'), fresh=a.find(x=>x.slug==='house-electoral-system-revision-222');
  assert.equal(old.status,'廃案');assert.equal(old.enacted,false);assert.equal(old.pending,false);assert.equal(old.lawId,historical.find(x=>x.slug===old.slug).lawId);
  assert.ok(old.current.text.includes('撤回許可'));assert.ok(old.current.text.includes('否決や成立'));assert.ok(old.events.some(x=>x.date==='2026-11-17'&&x.label.includes('撤回許可')&&!x.planned));
- assert.equal(fresh.status,'衆議院審議');assert.equal(fresh.enacted,false);assert.ok(fresh.misunderstandings.some(x=>x.text.includes('撤回が許可')));
+ assert.equal(fresh.status,'参議院審議');assert.equal(fresh.enacted,false);assert.ok(fresh.misunderstandings.some(x=>x.text.includes('撤回が許可')));
 });
 
 // Safety distinctions for newly available primary material.
@@ -243,9 +243,9 @@ test('new land measures proposal is distinct and does not enact a nationwide ban
  });
 
 test('snow removal debt proposal preserves expense scope, temporary area extension and proposal stage',()=>{
- const x=a.find(x=>x.slug==='snow-removal-local-bond-exception');assert.equal(x.status,'衆議院審議');assert.equal(x.enacted,false);assert.equal(x.pending,false);
- const txt=JSON.stringify(x);for(const word of ['総務省令','当分の間','豪雪地帯以外','公布日施行','給付','自動的','予備審査受理を衆院通過・成立とは扱いません'])assert.ok(txt.includes(word),word);
- assert.equal(x.events.length,2);assert.ok(x.events.every(e=>!e.planned));const d=a.find(x=>x.slug==='political-donation-designated-branches');assert.equal(d.enacted,false);assert.ok(d.current.text.includes('予備審査受理は付託・議決・成立ではなく'));
+ const x=a.find(x=>x.slug==='snow-removal-local-bond-exception');assert.equal(x.status,'参議院審議');assert.equal(x.enacted,false);assert.equal(x.pending,false);
+ const txt=JSON.stringify(x);for(const word of ['総務省令','当分の間','豪雪地帯以外','公布日施行','給付','自動的','衆院通過を成立とは扱いません'])assert.ok(txt.includes(word),word);
+ assert.equal(x.events.length,3);assert.ok(x.events.every(e=>!e.planned));assert.ok(x.events.some(e=>e.date==='2026-12-01'&&e.label.includes('正式受領')));const d=a.find(x=>x.slug==='political-donation-designated-branches');assert.equal(d.enacted,false);assert.ok(d.current.text.includes('予備審査受理は付託・議決・成立ではなく'));
 });
 
 test('whistleblower extension preserves legal scope, destination conditions and freelance reporting timing',()=>{
@@ -255,6 +255,14 @@ test('whistleblower extension preserves legal scope, destination conditions and 
 });
 
 test('daily stages distinguish committee approval, DBS development target and future document exception',()=>{
- const x=a.find(x=>x.slug==='house-electoral-system-revision-222');assert.equal(x.status,'衆議院審議');assert.equal(x.enacted,false);assert.ok(x.current.text.includes('委員会可決は衆院通過・成立ではなく'));assert.ok(x.events.some(e=>e.date==='2026-11-30'&&!e.planned));
+ const x=a.find(x=>x.slug==='house-electoral-system-revision-222');assert.equal(x.status,'参議院審議');assert.equal(x.enacted,false);assert.ok(x.current.text.includes('衆院通過は成立ではなく'));assert.ok(x.events.some(e=>e.date==='2026-11-30'&&!e.planned));
  const d=a.find(x=>x.slug==='child-safety-dbs');assert.equal(d.status,'施行待ち');assert.equal(d.pending,true);const txt=JSON.stringify(d);for(const word of ['2028年度初め','目指す','紙等','詳細','14歳未満だった期間のみに','範囲を変更するものではありません','日本国籍を有する14歳以上','ランダム確認','認定対象'])assert.ok(txt.includes(word),word);assert.equal(d.events.find(e=>e.date==='2026-12-25').planned,true);
+});
+
+test('new sports proposal limits manipulation by purpose and keeps future commencement pending',()=>{
+ const x=a.find(x=>x.slug==='sports-competition-integrity-bill');assert.equal(x.enacted,false);assert.equal(x.pending,false);assert.equal(x.status,'参議院審議');const t=JSON.stringify(x);for(const word of ['不正な利益','行為をしない','個人情報','不利益','2027年4月1日','新しい刑罰','賭博の合法化'])assert.ok(t.includes(word),word);assert.equal(x.events.find(e=>e.date==='2027-04-01').planned,true);
+});
+test('daily transition keeps final votes separate and DBS agency roles conditional',()=>{
+ for(const slug of ['house-electoral-system-revision-222','snow-removal-local-bond-exception','police-remote-analysis']){const x=a.find(x=>x.slug===slug);assert.equal(x.status,'参議院審議');assert.equal(x.enacted,false);assert.ok(x.events.some(e=>e.date==='2026-12-01'&&!e.planned));}
+ const x=a.find(x=>x.slug==='child-safety-dbs');const t=JSON.stringify(x);for(const word of ['7-8-2','一律の確認義務','合理性・必要性','派遣先','132頁'])assert.ok(t.includes(word),word);assert.equal(x.pending,true);
 });

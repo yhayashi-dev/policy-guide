@@ -1894,5 +1894,93 @@
     "publisher": "衆議院",
     "checkedAt": "2026-12-01",
     "note": "11/30衆院政治改革特別委可決。本会議/成立欄空欄。旧共有出典は歴史的確認のまま保持。"
+  },
+  {
+    "id": "sh222-3-house-20261202",
+    "title": "第222回衆法3号：12月2日確認の衆院経過",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE378A.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-02",
+    "note": "12/1衆院本会議可決・参院正式受理。成立/公布空欄。"
+  },
+  {
+    "id": "sh222-3-senate-20261202",
+    "title": "第222回衆法3号：12月2日確認の参院経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222090222003.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-02",
+    "note": "12/1衆院可決/参院受領。参院付託/議決・公布空欄。"
+  },
+  {
+    "id": "sh222-6-house-20261202",
+    "title": "第222回衆法6号：12月2日確認の衆院経過",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE386E.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-02",
+    "note": "12/1衆院本会議可決・参院正式受理。成立/公布空欄。"
+  },
+  {
+    "id": "sh222-6-senate-20261202",
+    "title": "第222回衆法6号：12月2日確認の参院経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222090222006.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-02",
+    "note": "12/1衆院可決/参院受領。参院付託/議決・公布空欄。"
+  },
+  {
+    "id": "remote-analysis-house-20261202",
+    "title": "警職法改正案：12月2日確認の衆院経過",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3626.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-02",
+    "note": "12/1参院内閣委可決。参本会議・公布空欄。"
+  },
+  {
+    "id": "remote-analysis-senate-20261202",
+    "title": "警職法改正案：12月2日確認の参院経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222080222015.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-02",
+    "note": "12/1参院内閣委可決。参本会議・成立/公布と区別。"
+  },
+  {
+    "id": "dbs-qa-notice-20261201",
+    "title": "12月1日Q&A改訂の周知通知",
+    "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/80127231-8582-476e-a6e7-9347e725ed96/1148d1a5/20261201_policies_child-safety_efforts_koseibouhou_122.pdf",
+    "publisher": "こども家庭庁",
+    "checkedAt": "2026-12-02",
+    "note": "2頁本文・改訂履歴確認。新設応用7-8-2、12/25施行予定保持。"
+  },
+  {
+    "id": "dbs-qa-20261201",
+    "title": "12月1日改訂こども性暴力防止法Q&A",
+    "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/80127231-8582-476e-a6e7-9347e725ed96/45ddedaf/20261201_policies_child-safety_efforts_koseibouhou_123.pdf",
+    "publisher": "こども家庭庁",
+    "checkedAt": "2026-12-02",
+    "note": "132頁取得。物理p2/113の改訂履歴・応用7-8-2のみ必要照合、p113画像確認。全問監査ではない。"
+  },
+  {
+    "id": "sh222-7-house",
+    "title": "第222回衆法7号：衆議院審議経過",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE390A.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-02",
+    "note": "12/1委員長提出/衆院可決/参院正式受理。審査省略、成立ではない。"
+  },
+  {
+    "id": "sh222-7-senate",
+    "title": "第222回衆法7号：参議院審議経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222090222007.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-02",
+    "note": "12/1衆院可決/参院受領。参院付託・議決/公布空欄。"
+  },
+  {
+    "id": "sh222-7-text",
+    "title": "スポーツ競技不正対策推進法案：正式提出本文",
+    "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/housei/pdf/222hou7an.pdf/$File/222hou7an.pdf",
+    "publisher": "衆議院法制局",
+    "checkedAt": "2026-12-02",
+    "note": "法制局公式一覧から取得、11頁全文抽出・必要p2/4/10画像照合。未成立。"
   }
 ]
