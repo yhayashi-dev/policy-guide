@@ -1982,5 +1982,93 @@
     "publisher": "衆議院法制局",
     "checkedAt": "2026-12-02",
     "note": "法制局公式一覧から取得、11頁全文抽出・必要p2/4/10画像照合。未成立。"
+  },
+  {
+    "id": "remote-analysis-house-20261203",
+    "title": "警職法改正：12月3日確認の衆院経過",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE3626.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-03",
+    "note": "12/2参院本会議可決。公布日/法律番号空欄。"
+  },
+  {
+    "id": "remote-analysis-senate-20261203",
+    "title": "警職法改正：12月3日確認の参院経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222080222015.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-03",
+    "note": "12/2参院本会議多数可決。成立と公布・施行を区別。"
+  },
+  {
+    "id": "remote-analysis-vote-20261202",
+    "title": "12月2日参院本会議：警職法改正案の投票結果",
+    "url": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1202-v004.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-03",
+    "note": "投票総数240、賛成226/反対14。発言内容/反対理由の確認ではない。"
+  },
+  {
+    "id": "k222-18-house-20261203",
+    "title": "閣法18号：12月3日確認の衆院経過",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE36CA.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-03",
+    "note": "12/2参院内閣委員会付託のみ、議決/成立・公布空欄。"
+  },
+  {
+    "id": "k222-18-senate-20261203",
+    "title": "閣法18号：12月3日確認の参院経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222080222018.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-03",
+    "note": "12/2参院内閣委員会付託のみ、議決/成立・公布空欄。"
+  },
+  {
+    "id": "k222-19-house-20261203",
+    "title": "閣法19号：12月3日確認の衆院経過",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE36DE.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-03",
+    "note": "12/2参院内閣委員会付託のみ、議決/成立・公布空欄。"
+  },
+  {
+    "id": "k222-19-senate-20261203",
+    "title": "閣法19号：12月3日確認の参院経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222080222019.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-03",
+    "note": "12/2参院内閣委員会付託のみ、議決/成立・公布空欄。"
+  },
+  {
+    "id": "k222-1-committee-20261202",
+    "title": "消費税・支援金特別委員会：12月2日の公式経過",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/koho/222/keika/ke2700442.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-03",
+    "note": "公報41号、質疑・派遣委員報告・参考人出席要求決定。採決結果/発言内容の確認ではない。"
+  },
+  {
+    "id": "k222-1-schedule-20261203",
+    "title": "消費税・支援金特別委員会：12月3日の日程",
+    "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/koho/222/nittei/ni1100442.htm",
+    "publisher": "参議院",
+    "checkedAt": "2026-12-03",
+    "note": "公報41号、12/3 15:10参考人予定。実開催・発言/採決未確認。"
+  },
+  {
+    "id": "k222-1-finance-article39",
+    "title": "飲食料品消費税・支援金案：第39条の財源方針",
+    "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/houan/g22209001.htm",
+    "publisher": "衆議院",
+    "checkedAt": "2026-12-03",
+    "note": "第39条1〜4項を確認。特例公債に頼らない見直し、2027/28国支援金費用/消費税減収財源の読替と地方措置。費目別額確定ではない。"
+  },
+  {
+    "id": "k222-1-finance-answer-20261106",
+    "title": "11月6日答弁書：国の財源と地方の減収・負担への対応",
+    "url": "https://www.shugiin.go.jp/internet/itdb_shitsumon.nsf/html/shitsumon/b222014.htm",
+    "publisher": "内閣（衆議院掲載）",
+    "checkedAt": "2026-12-03",
+    "note": "三・四を照合。国費目別額未確定、地方特例交付金/地方交付税・支給円滑化特別交付金、東京都/特別区を含む。"
   }
 ]

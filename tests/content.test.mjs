@@ -31,7 +31,7 @@ for (const [name, mutate] of [
   });
 test('current deliberating topics retain exact original bill identities', () => {
   const active = a.filter(x => activeSlugs.includes(x.slug));
-  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 16);
+  assert.equal(a.filter(x => matches(x, '', 'すべて', '審議中')).length, activeSlugs.length + 15);
   assert.deepEqual(active.map(x => x.slug).sort(), [...activeSlugs].sort());
   for (const topic of active) {
     assert.equal(topic.status, '衆議院審議');
@@ -46,7 +46,7 @@ test('current deliberating topics retain exact original bill identities', () => 
 test('pending includes exact future and partial implementations', () =>
   assert.deepEqual(
     a.filter((x) => matches(x, '', 'すべて', '施行待ち')).map(x => x.slug).sort(),
-    ['pollution-survivor-compensation','local-public-survivor-compensation','elderly-medical-financial-income','child-safety-dbs','disaster-agency','guardianship-wills','high-cost-medical','income-tax-2026','junior-high-classes','pension-reform','personal-data-reform','public-data-use','social-insurance','solar-panel-recycling','workers-compensation'].sort(),
+    ['police-remote-analysis','pollution-survivor-compensation','local-public-survivor-compensation','elderly-medical-financial-income','child-safety-dbs','disaster-agency','guardianship-wills','high-cost-medical','income-tax-2026','junior-high-classes','pension-reform','personal-data-reform','public-data-use','social-insurance','solar-panel-recycling','workers-compensation'].sort(),
   ));
 test('Japanese keyword and category combine', () =>
   assert.deepEqual(
@@ -173,7 +173,7 @@ test('new Senate worker relief proposal does not revive the rejected same-title 
 });
 
 test('rejected pollution amendment is not described as adopted law or commenced benefit', () => {
-  for (const slug of ['pollution-survivor-compensation','local-public-survivor-compensation']) {
+  for (const slug of ['police-remote-analysis','pollution-survivor-compensation','local-public-survivor-compensation']) {
     const topic = a.find(x => x.slug === slug);
     for (const event of topic.events.filter(e => e.date > topic.checkedAt)) {
       assert.equal(event.planned, true);
@@ -263,6 +263,14 @@ test('new sports proposal limits manipulation by purpose and keeps future commen
  const x=a.find(x=>x.slug==='sports-competition-integrity-bill');assert.equal(x.enacted,false);assert.equal(x.pending,false);assert.equal(x.status,'参議院審議');const t=JSON.stringify(x);for(const word of ['不正な利益','行為をしない','個人情報','不利益','2027年4月1日','新しい刑罰','賭博の合法化'])assert.ok(t.includes(word),word);assert.equal(x.events.find(e=>e.date==='2027-04-01').planned,true);
 });
 test('daily transition keeps final votes separate and DBS agency roles conditional',()=>{
- for(const slug of ['house-electoral-system-revision-222','snow-removal-local-bond-exception','police-remote-analysis']){const x=a.find(x=>x.slug===slug);assert.equal(x.status,'参議院審議');assert.equal(x.enacted,false);assert.ok(x.events.some(e=>e.date==='2026-12-01'&&!e.planned));}
+ for(const slug of ['house-electoral-system-revision-222','snow-removal-local-bond-exception']){const x=a.find(x=>x.slug===slug);assert.equal(x.status,'参議院審議');assert.equal(x.enacted,false);assert.ok(x.events.some(e=>e.date==='2026-12-01'&&!e.planned));}
  const x=a.find(x=>x.slug==='child-safety-dbs');const t=JSON.stringify(x);for(const word of ['7-8-2','一律の確認義務','合理性・必要性','派遣先','132頁'])assert.ok(t.includes(word),word);assert.equal(x.pending,true);
+});
+
+test('police final passage remains separate from unconfirmed promulgation and commencement',()=>{
+ const x=a.find(x=>x.slug==='police-remote-analysis');assert.equal(x.status,'成立');assert.equal(x.enacted,true);assert.equal(x.pending,true);assert.ok(matches(x,'','すべて','成立済み'));assert.ok(!matches(x,'','すべて','審議中'));assert.match(x.lawId,/法律番号未確認/);for(const word of ['賛成226','反対14','公布日','施行','現在使える新権限として説明しません'])assert.ok(JSON.stringify(x).includes(word),word);assert.ok(x.events.some(e=>e.date==='2026-12-02'&&e.label.includes('成立')&&!e.planned));
+});
+test('committee referrals and food hearing schedule never imply passage or established costs',()=>{
+ for(const slug of ['important-land-acquisition-controls','bo-information-bill']){const x=a.find(x=>x.slug===slug);assert.equal(x.enacted,false);assert.equal(x.pending,false);assert.match(x.current.text,/付託は可決・成立/);assert.ok(x.events.some(e=>e.date==='2026-12-02'&&!e.planned));}
+ const x=a.find(x=>x.slug==='food-tax-worker-support');assert.equal(x.enacted,false);assert.equal(x.pending,false);const t=JSON.stringify(x);for(const word of ['参考人','日程だけ','未成立','特例公債','費目別金額','地方特例交付金','地方交付税','特別区','実測費用'])assert.ok(t.includes(word),word);assert.ok(!x.events.some(e=>e.date==='2026-12-03'&&!e.planned));
 });
